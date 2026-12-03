@@ -4,55 +4,95 @@ title: Partners
 ---
 
 <div class="section">
-  <div class="row center-align">
+
+  <div class="partners-grid">
+
     {% for partner in site.data.partners.cards[0].items %}
-      <div class="col s12 m4 l4">
-        <div class="partner-wrapper">
-          {% if partner.label %}
-            <div class="partner-label">{{ partner.label }}</div>
-          {% endif %}
-          <a href="{{ partner.site }}" target="_blank" rel="noopener">
-            <img src="{{ site.url }}/{{ partner.img }}"
-                alt="{{ partner.title }}"
-                class="responsive-img partner-logo">
-          </a>
-        </div>
+
+      <div class="partner-wrapper">
+
+        {% if partner.label %}
+          <div class="partner-label">
+            {{ partner.label }}
+          </div>
+        {% endif %}
+
+        <a href="{{ partner.site }}"
+           target="_blank"
+           rel="noopener">
+
+          <img
+            src="{{ site.url }}/{{ partner.img }}"
+            alt="{{ partner.title }}"
+            class="responsive-img partner-logo">
+
+        </a>
+
       </div>
+
     {% endfor %}
+
   </div>
+
 </div>
 
-<p style="font-size: 20px; text-align: center; margin-bottom: 30px;">
-  Brands that believe in what we do. Meet them at the event and discover their vision.
-</p>
+
+<!-- <p class="partners-description">
+  Brands that believe in what we do. Meet them at the event
+  and discover their vision.
+</p> -->
 
 <div class="section">
-  <div class="row center-align">
+
+  <div class="partners-grid">
+
     {% for partner2 in site.data.partners.cards2[0].items %}
-      <div class="col s12 m4 l4">
-        <div class="partner-wrapper">
-          {% if partner2.label %}
-            <div class="partner-label">{{ partner2.label }}</div>
-          {% endif %}
-          <a href="{{ partner2.site }}" target="_blank" rel="noopener">
-            <img src="{{ site.url }}/{{ partner2.img }}"
-                alt="{{ partner2.title }}"
-                class="responsive-img partner-logo">
-          </a>
-        </div>
+
+      <div class="partner-wrapper">
+
+        {% if partner2.label %}
+          <div class="partner-label">
+            {{ partner2.label }}
+          </div>
+        {% endif %}
+
+        <a href="{{ partner2.site }}"
+           target="_blank"
+           rel="noopener">
+
+          <img
+            src="{{ site.url }}/{{ partner2.img }}"
+            alt="{{ partner2.title }}"
+            class="responsive-img partner-logo">
+
+        </a>
+
       </div>
+
     {% endfor %}
+
   </div>
+
 </div>
 
+
 <div class="section">
+
   <div class="row">
     <div class="col s12">
+
       <h4>Support us</h4>
+
       <p>
-        If you are interested in partnering our events, please write an email to 
-        <a href="mailto:{{ site.data.partners.mail }}">this</a> email address.
+        If you are interested in partnering our events,
+        please write an email to
+        <a href="mailto:{{ site.data.partners.mail }}">
+          this
+        </a>
+        email address.
       </p>
+
     </div>
   </div>
+
 </div>

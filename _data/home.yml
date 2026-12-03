@@ -1,27 +1,31 @@
 logo: "img/logo-white.png"
-longname: "Trento Innsbruck Quantum Information Tour 2026"
+longname: "Trento to Innsbruck Quantum Information Tour 2027"
 
 who:
-  text: "40 Physics students members of AISF (Associazione Italiana Studenti di Fisica) or IAPS (International Association of Physics Students), among whom:"
+  text: "40 Physics students, among whom:" 
+  # members of AISF (Associazione Italiana Studenti di Fisica) or IAPS (International Association of Physics Students)
   subpoints:
-    - text: "8 students from the Innsbruck University"
-    - text: "8 students from the University of Trento"
+    - text: "7 students from the University of Innsbruck"
+    - text: "7 students from the University of Trento"
+    - text: "2 students from the Free University of Bozen-Bolzano"
     - text: "24 students from other universities"
 
-when: "From Sunday, February 22<sup>nd</sup> to Saturday, February 28<sup>th</sup> 2026"
+when: "From Sunday, February 7<sup>th</sup> to Saturday, February 13<sup>th</sup> 2027"
 
-where: "The first three days will be spent in Innsbruck at the IQOQI research center and at the Innsbruck University, the last three in Trento visiting the University of Trento and the FBK labs"
+where: "The first three days will take place in Innsbruck, with lectures and laboratory tours at the IQOQI research centre and the University of Innsbruck. On wednesday, partecipants will also visit the Free University of Bozen-Bolzano and the labs of Microgate. The final three days will be spent in Trento, with further lectures and laboratory tours at the University of Trento and FBK."
 
 slideshow1:
   - img: img/trento.jpg
     alt: Trento
   - img: img/innsbruck.jpg
     alt: Innsbruck
+  - img: img/bozen.jpg
+    alt: Bozen-Bolzano
   - img: img/slide/group2024.jpg
     alt: Participants
 
 
-paragraph1: "The Trento-Innsbruck Quantum Information Tour is an event organised by AISF Trento (Local Committee of the Italian Association of Physics Students AISF), Spettro di Povo and the Institute for Quantum Optics and Quantum Information of the Austrian Academy of Sciences (IQOQI), as well as the Universities of Trento and Innsbruck. It will bring 40 enthusiastic students to visit some of the most advanced research facilities in Trento and Innsbruck and is conceived to showcase research mainly in the field of Quantum Information and Quantum Science."
+paragraph1: "The Trento to Innsbruck Quantum Information Tour is an event organised by AISF Trento (Local Committee of the Italian Association of Physics Students AISF), Spettro di Povo and the Institute for Quantum Optics and Quantum Information of the Austrian Academy of Sciences (IQOQI), as well as the University of Trento, Free University of Bozen-Bolzano and University of Innsbruck. This initiative will offer 40 enthusiastic students the opportunity to visit leading research facilities in Trento, Bolzano, and Innsbruck, focusing on quantum physics and sensing technologies."
 
 button: "How to register?"
 

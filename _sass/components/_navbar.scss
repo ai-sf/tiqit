@@ -231,12 +231,14 @@ body {
 }
 
 // test link attivi
+// Link navbar
 .nav-links {
   list-style: none;
   display: flex;
+  position: relative;
 
   li {
-    margin: 0 3px;
+    padding: 0 3px;
 
     a {
       display: block;
@@ -245,40 +247,35 @@ body {
       text-decoration: none;
       font-weight: 400;
       border-radius: 20px;
-      transition: background-color 0.3s ease;
 
-      &.active {
-        background: none; 
-        text-decoration: none; 
-        outline: none; 
-        font-weight: 800;
-        position: relative; 
-
-        &::after { /* linea */
-          content: ""; 
-          position: absolute; 
-          bottom: 15px; 
-          left: 50%; 
-          transform: translateX(-50%); 
-          width: 65%; 
-          height: 3px; 
-          background-color: #fff; 
-          border-radius: 4px; 
-          transition: width 0.3s ease; 
-        }
-      }
-      &:hover {
-        background: none; 
-        text-decoration: none; 
-        outline: none; 
-
-        &::after { /* linea più lunga */
-          width: 80%; 
-        }
-      }
+      &.active { font-weight: 800; }
     }
   }
+
+  // barretta scorrevole
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: var(--w, 0px);
+    height: 3px;
+    background: #fff;
+    border-radius: 4px;
+    transform: translateX(var(--x, 0px));
+    opacity: var(--o, 0);
+    pointer-events: none;
+    transition:
+      transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.2s ease;
+  }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-links::after { transition: none; }
+}
+.nav-links.no-anim::after { transition: none; }
 
 /* Navbar della homepage: trasparente con blur progressivo */
 
@@ -305,10 +302,19 @@ nav.home-navbar {
   }
 }
 
-@media (max-width: 1040px) {
-  .nav-links{
-    li{
-      margin: 0;
-    }
+@media (max-width: 1130px) {
+  .nav-links {
+    li { padding: 0; }
+  }
+}
+
+@media (min-width: 1060px) and (max-width: 1310px) {
+  nav.custom1 > .nav-wrapper.container {
+    width: 75% ;
+    max-width: none;
+  }
+  nav.home-navbar > .nav-wrapper.container {
+    width: 75%;
+    max-width: none;
   }
 }

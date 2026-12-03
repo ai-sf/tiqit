@@ -25,3 +25,9 @@ collections:
 #plugins:
 # - jekyll-redirect-from
 # - jekyll-sitemap
+
+exclude:
+  - node_modules
+  - package.json
+  - package-lock.json
+  - js/fetch-schedule.js

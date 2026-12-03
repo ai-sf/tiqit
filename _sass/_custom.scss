@@ -367,67 +367,183 @@ $card-reveal-max-h: 120vh; // modifica se vuoi più/meno spazio
 
 
 
+// ========================================
 // PARTNERS
+// ========================================
 
-.partners-grid .row { // non usato??
+.partners-grid {
   display: flex;
   flex-wrap: wrap;
+
   justify-content: center;
   align-items: center;
+
+  gap: 2rem 2rem;
+
+  margin: 3rem auto;
+  width: 100%;
+  max-width: 1100px;
 }
 
-.partner-link {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+// Desktop: 4 loghi per riga
+.partners-grid > .partner-wrapper {
+  flex: 0 0 calc(25% - 2.25rem);
+  max-width: calc(25% - 2.25rem);
 }
+
+
+// Singolo logo
 
 .partner-wrapper {
   position: relative;
-  text-align: center;
+
+  display: flex;
+  justify-content: center;
   align-items: center;
+
+  width: 100%;
+  min-width: 0;
+
+  text-align: center;
+
+  padding: 0rem;
 }
+
+
+// Link del logo
+
+.partner-wrapper a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+}
+
+
+// Immagine
+
+.partner-logo {
+  display: block;
+
+  max-width: 100%;
+  max-height: 120px;
+
+  width: auto;
+  height: auto;
+
+  object-fit: contain;
+
+  transition: transform 0.2s ease-in-out;
+}
+img.responsive-img,
+video.responsive-video {
+  max-width: 100%;
+  height: 84px;
+}
+
+
+// Effetto hover
+
+.partner-logo:hover {
+  transform: scale(1.05);
+}
+
+
+// Etichetta sopra il logo
 
 .partner-label {
   position: absolute;
-  top: -20px;
-  left: 57%;
+
+  top: -1rem;
+  left: 60%;
+
   transform: translateX(-50%);
+
   font-size: 1.3rem;
   font-weight: 600;
   font-style: italic;
   letter-spacing: 0.5px;
-  /* padding: 2px 6px; */
-  border-radius: 4px;
-  white-space: nowrap; /* evita il wrapping */
+
+  white-space: nowrap;
 }
-@media (max-width: 992px) {
-  .partner-label {
-    font-size: 1.5rem;
+
+
+// Testo intermedio
+
+.partners-description {
+  font-size: 20px;
+  text-align: center;
+
+  max-width: 900px;
+
+  margin: 2rem auto 3rem;
+  padding: 0 1rem;
+}
+
+
+// ========================================
+// TABLET
+// ========================================
+
+@media (min-width: 601px) and (max-width: 992px) {
+
+  .partners-grid {
+    gap: 2rem 3rem;
+    margin: 2rem auto;
   }
-}
 
-.partner-logo {
-  max-height: 120px;
-  width: auto;
-  object-fit: contain;
-  transition: transform 0.2s ease-in-out;
-}
-.partner-logo:hover {
-  transform: scale(1.05);
-}
-.partners-grid .col,
-.row.center-align > .col { // non usato??
-  margin-bottom: 70px; 
-}
-
-@media (max-width: $small-screen) {
   .partner-logo {
-    height: 80px;
+    max-height: 100px;
   }
+
+  .partner-label {
+    font-size: 1rem;
+    top: -1rem;
+    left: 60%;
+  }
+
 }
 
+
+// ========================================
+// MOBILE
+// ========================================
+
+
+@media (max-width: 600px) {
+
+  .partners-grid {
+    gap: 1rem;
+    margin: 2rem auto;
+  }
+
+  .partners-grid > .partner-wrapper {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .partner-wrapper {
+    padding: 0.5rem;
+  }
+
+  .partner-logo {
+    max-height: 80px;
+  }
+
+  .partner-label {
+    font-size: 1.2rem;
+    top: -0.3rem;
+    left: 57%;
+
+  }
+
+  .partners-description {
+    font-size: 18px;
+    margin: 2rem auto;
+  }
+
+}
 
 
 
@@ -435,7 +551,7 @@ $card-reveal-max-h: 120vh; // modifica se vuoi più/meno spazio
 .card-action.links {
     display: flex;
     justify-content: center;  /* centrati */
-    gap: 40px;                /* distanza standard */
+    gap: 10px;                /* distanza standard */
     flex-wrap: nowrap;        /* impedisce di andare a capo */
 }
 
@@ -444,9 +560,19 @@ $card-reveal-max-h: 120vh; // modifica se vuoi più/meno spazio
 /* --- range: 1250px → 1040px --- */
 @media (max-width: 1250px) and (min-width: 1040px) {
   .card-action.links {
-      gap: 44px !important;
+      gap: 12px !important;
   }
   .card-action.links a {
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+  }
+}
+/* --- range: 1040px → 920px --- */
+@media (max-width: 1040px) and (min-width: 920px) {
+  .card-action.links {
+    gap: 12px !important;
+  }
+    .card-action.links a {
       margin-left: 0 !important;
       margin-right: 0 !important;
   }

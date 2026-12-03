@@ -1,49 +1,41 @@
-intro: Get to know the organizing committee, the team working behind the scenes to bring TIQIT 2026 to life!
+intro: Get to know the team working behind the scenes to bring TIQIT 2027 to life!
 members:
-  - name: "Michele Tognoni"
+  - name: "Vincenzo Nappi"
     area: "Lead coordinator"
-    img: "/img/organizers/committee/michele-tognoni.jpg"
+    img: "/img/organizers/committee/vincenzo-nappi.jpg"
 
-  - name: "Giovanni Comparin"
+  - name: "Matteo Loria"
+    area: "Lead coordinator"
+    img: "/img/organizers/committee/matteo-loria.jpg"
+
+  - name: "Tiberius Ilie"
     area: "Programme & teaching lead"
-    img: "/img/organizers/committee/giovanni-comparin.jpg"
+    img: "/img/organizers/committee/tiberius-andrei-ilie.jpg"
 
   - name: "Leonardo Bellinato Giacomelli"
     area: "Innsbruck lead"
     img: "/img/organizers/committee/leonardo-bellinato-giacomelli.jpg"
 
-  - name: "Eva Casotti"
+  - name: "Fabio Castañeda Volpato"
     area: "Innsbruck lead"
-    img: "/img/organizers/committee/eva-casotti.jpg"
+    img: "/img/organizers/committee/fabio-castaneda-volpato.jpg"
 
-  - name: "Aurora Loparco"
-    area: "Sponsorships manager"
-    img: "/img/organizers/committee/aurora-loparco.jpg"
-
-  - name: "Francesco Agus"
-    area: "Social events coordinator"
-    img: "/img/organizers/committee/francesco-agus.jpg"
-
-  - name: "Andrea Vitali"
-    area: "Institutional relations officer"
-    img: "/img/organizers/committee/andrea-vitali.jpg"
+  # - name: "Mattia Biasi"
+  #   area: "Logistics coordinator"
+  # #   img: "/img/organizers/committee/.jpg"
 
   - name: "Giacomo Fontanive"
     area: "IT manager"
     img: "/img/organizers/committee/giacomo-fontanive.jpg"
 
-  - name: "Arianna Valli"
-    area: "Graphics & PR manager"
-    img: "/img/organizers/committee/arianna-valli.jpg"
+  - name: "Irene Francioso"
+    area: "Graphics"
+    img: "/img/organizers/committee/irene-francioso.jpg"
   
-  - name: "Jacopo Molis"
-    area: "Logistics coordinator"
-    img: "/img/organizers/committee/jacopo-molis.jpg"
-  
-  - name: "Lorenzo Brugnara"
-    area: "Treasurer"
-    img: "/img/organizers/committee/lorenzo-brugnara.jpg"
+  # - name: "Lorenzo Brugnara"
+  #   area: "Treasurer"
+  #   img: "/img/organizers/committee/lorenzo-brugnara.jpg"
       
   - name: "Matilda Pappalardo"
-    area: "Visits coordinator"
+    area: "Social events coordinator"
     img: "/img/organizers/committee/matilda-pappalardo.jpg"

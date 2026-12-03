@@ -409,11 +409,22 @@ document.addEventListener("DOMContentLoaded", () => {
     if (hash) {
       const targetCard = document.querySelector(hash);
       if (targetCard) {
-        targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
-        openPopup(targetCard);
+
+        // scroll preciso con offset
+        const yOffset = -80; // regola questo valore
+        const y = targetCard.getBoundingClientRect().top + window.pageYOffset + yOffset;
+
+        window.scrollTo({
+          top: y,
+          behavior: "smooth"
+        });
+
+        // apri il popup DOPO lo scroll
+        setTimeout(() => {
+          openPopup(targetCard);
+        }, 350); // tempo coerente con lo smooth scroll
       }
     } else {
-      // chiudi popup se l'hash viene rimosso
       if (popupCard.classList.contains("open")) closePopup();
     }
   }

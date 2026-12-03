@@ -1,0 +1,576 @@
+# File generato da js/fetch-schedule.js: non modificare a mano
+last_update: 03/12/2026, 16:33
+schedule:
+  - day: Sunday
+    short: Sun
+    num: '7'
+    month: February
+    date: 07/02/2027
+    iso: '2027-02-07'
+    activity:
+      - hour: '16:00'
+        end_hour: '19:30'
+        start: '2027-02-07T15:00:00.000Z'
+        end: '2027-02-07T18:30:00.000Z'
+        name: Opening Ceremony
+        kind: social
+        description: Kick-offevent and welcome reception
+        location:
+          name: IQOQI
+          room: Innsbruck, Technikerstraße 21a, 6020 Innsbruck, Austria
+          tag: iqoqi
+  - day: Monday
+    short: Mon
+    num: '8'
+    month: February
+    date: 08/02/2027
+    iso: '2027-02-08'
+    activity:
+      - hour: '09:00'
+        end_hour: '10:00'
+        start: '2027-02-08T08:00:00.000Z'
+        end: '2027-02-08T09:00:00.000Z'
+        name: Lecture
+        kind: talk
+        description: <b>Introduction to Ultracold Quantum Gases</b>
+        location:
+          name: IQOQI Schrödingersaal 3rd Floor
+          room: null
+          tag: iqoqi
+      - hour: '10:00'
+        end_hour: '11:00'
+        start: '2027-02-08T09:00:00.000Z'
+        end: '2027-02-08T10:00:00.000Z'
+        name: Lecture
+        kind: talk
+        description: null
+        location:
+          name: IQOQI Schrödingersaal 3rd Floor
+          room: null
+          tag: iqoqi
+      - hour: '11:00'
+        end_hour: '11:30'
+        start: '2027-02-08T10:00:00.000Z'
+        end: '2027-02-08T10:30:00.000Z'
+        name: Coffee break
+        kind: break
+        description: null
+        location:
+          name: IQOQI 3rd Floor
+          room: null
+          tag: iqoqi
+      - hour: '11:30'
+        end_hour: '12:30'
+        start: '2027-02-08T10:30:00.000Z'
+        end: '2027-02-08T11:30:00.000Z'
+        name: Lecture
+        kind: talk
+        description: null
+        location:
+          name: IQOQI Schrödingersaal 3rd Floor
+          room: null
+          tag: iqoqi
+      - hour: '12:30'
+        end_hour: '13:00'
+        start: '2027-02-08T11:30:00.000Z'
+        end: '2027-02-08T12:00:00.000Z'
+        name: Group picture
+        kind: other
+        description: null
+        location: null
+      - hour: '13:00'
+        end_hour: '14:00'
+        start: '2027-02-08T12:00:00.000Z'
+        end: '2027-02-08T13:00:00.000Z'
+        name: Lunch break
+        kind: break
+        description: null
+        location:
+          name: Techcafe, CT TE021a ICT Gebaude, Technikerstraße 21a, 6020 Innsbruck, Austria
+          room: null
+          tag: ''
+      - hour: '14:00'
+        end_hour: '15:00'
+        start: '2027-02-08T13:00:00.000Z'
+        end: '2027-02-08T14:00:00.000Z'
+        name: Lecture
+        kind: talk
+        description: null
+        location:
+          name: IQOQI Schrödingersaal 3rd Floor
+          room: null
+          tag: iqoqi
+      - hour: '15:00'
+        end_hour: '17:30'
+        start: '2027-02-08T14:00:00.000Z'
+        end: '2027-02-08T16:30:00.000Z'
+        name: Lab tours
+        kind: social
+        description: University and IQOQI
+        location:
+          name: 'Meeting point: Schrödinger Saal'
+          room: null
+          tag: ''
+      - hour: '19:30'
+        end_hour: '22:00'
+        start: '2027-02-08T18:30:00.000Z'
+        end: '2027-02-08T21:00:00.000Z'
+        name: Dinner and social night
+        kind: social
+        description: null
+        location: null
+  - day: Tuesday
+    short: Tue
+    num: '9'
+    month: February
+    date: 09/02/2027
+    iso: '2027-02-09'
+    activity:
+      - hour: '09:00'
+        end_hour: '10:00'
+        start: '2027-02-09T08:00:00.000Z'
+        end: '2027-02-09T09:00:00.000Z'
+        name: Lecture
+        kind: talk
+        description: null
+        location:
+          name: IQOQI Schrödingersaal 3rd Floor
+          room: null
+          tag: iqoqi
+      - hour: '10:00'
+        end_hour: '11:00'
+        start: '2027-02-09T09:00:00.000Z'
+        end: '2027-02-09T10:00:00.000Z'
+        name: Lecture
+        kind: talk
+        description: null
+        location:
+          name: IQOQI Schrödingersaal 3rd Floor
+          room: null
+          tag: iqoqi
+      - hour: '11:00'
+        end_hour: '11:30'
+        start: '2027-02-09T10:00:00.000Z'
+        end: '2027-02-09T10:30:00.000Z'
+        name: Coffee break
+        kind: break
+        description: null
+        location:
+          name: IQOQI 3rd Floor
+          room: null
+          tag: iqoqi
+      - hour: '11:30'
+        end_hour: '12:30'
+        start: '2027-02-09T10:30:00.000Z'
+        end: '2027-02-09T11:30:00.000Z'
+        name: Lecture
+        kind: talk
+        description: null
+        location:
+          name: IQOQI Schrödingersaal 3rd Floor
+          room: null
+          tag: iqoqi
+      - hour: '12:30'
+        end_hour: '14:00'
+        start: '2027-02-09T11:30:00.000Z'
+        end: '2027-02-09T13:00:00.000Z'
+        name: Atom*Innen Lunch
+        kind: meal
+        description: null
+        location:
+          name: Techcafe, CT TE021a ICT Gebaude, Technikerstraße 21a, 6020 Innsbruck, Austria
+          room: null
+          tag: ''
+      - hour: '12:30'
+        end_hour: '14:00'
+        start: '2027-02-09T11:30:00.000Z'
+        end: '2027-02-09T13:00:00.000Z'
+        name: Lunch break
+        kind: break
+        description: null
+        location:
+          name: Techcafe, CT TE021a ICT Gebaude, Technikerstraße 21a, 6020 Innsbruck, Austria
+          room: null
+          tag: ''
+      - hour: '14:00'
+        end_hour: '15:00'
+        start: '2027-02-09T13:00:00.000Z'
+        end: '2027-02-09T14:00:00.000Z'
+        name: Lecture
+        kind: talk
+        description: null
+        location:
+          name: IQOQI Schrödingersaal 3rd Floor
+          room: null
+          tag: iqoqi
+      - hour: '15:00'
+        end_hour: '16:00'
+        start: '2027-02-09T14:00:00.000Z'
+        end: '2027-02-09T15:00:00.000Z'
+        name: Lecture
+        kind: talk
+        description: null
+        location:
+          name: IQOQI Schrödingersaal 3rd Floor
+          room: null
+          tag: iqoqi
+      - hour: '16:00'
+        end_hour: '17:30'
+        start: '2027-02-09T15:00:00.000Z'
+        end: '2027-02-09T16:30:00.000Z'
+        name: Poster Session & meeting with UIBK PhD students
+        kind: talk
+        description: null
+        location:
+          name: IQOQI 3rd Floor
+          room: null
+          tag: iqoqi
+      - hour: '19:30'
+        end_hour: '22:00'
+        start: '2027-02-09T18:30:00.000Z'
+        end: '2027-02-09T21:00:00.000Z'
+        name: Dinner and social night
+        kind: social
+        description: null
+        location: null
+  - day: Wednesday
+    short: Wed
+    num: '10'
+    month: February
+    date: 10/02/2027
+    iso: '2027-02-10'
+    activity:
+      - hour: '09:00'
+        end_hour: '11:00'
+        start: '2027-02-10T08:00:00.000Z'
+        end: '2027-02-10T10:00:00.000Z'
+        name: Train IBK-BZ
+        kind: other
+        description: null
+        location: null
+      - hour: '11:00'
+        end_hour: '12:30'
+        start: '2027-02-10T10:00:00.000Z'
+        end: '2027-02-10T11:30:00.000Z'
+        name: Visit Microgate facilities
+        kind: social
+        description: null
+        location:
+          name: Microgate, Via Waltraud-Gebert-Deeg, 3e, 39100 Bolzano BZ, Italia
+          room: null
+          tag: microgate
+      - hour: '12:30'
+        end_hour: '14:00'
+        start: '2027-02-10T11:30:00.000Z'
+        end: '2027-02-10T13:00:00.000Z'
+        name: Lunch break
+        kind: break
+        description: null
+        location:
+          name: Microgate, Via Waltraud-Gebert-Deeg, 3e, 39100 Bolzano BZ, Italia
+          room: null
+          tag: microgate
+      - hour: '14:30'
+        end_hour: '17:30'
+        start: '2027-02-10T13:30:00.000Z'
+        end: '2027-02-10T16:30:00.000Z'
+        name: Tour of Microgate labs
+        kind: social
+        description: null
+        location:
+          name: Microgate, Via Waltraud-Gebert-Deeg, 3e, 39100 Bolzano BZ, Italia
+          room: null
+          tag: microgate
+      - hour: '18:00'
+        end_hour: '19:00'
+        start: '2027-02-10T17:00:00.000Z'
+        end: '2027-02-10T18:00:00.000Z'
+        name: train BZ-TN
+        kind: other
+        description: null
+        location: null
+      - hour: '19:30'
+        end_hour: '21:00'
+        start: '2027-02-10T18:30:00.000Z'
+        end: '2027-02-10T20:00:00.000Z'
+        name: Dinner
+        kind: meal
+        description: null
+        location: null
+      - hour: '21:00'
+        end_hour: '00:00'
+        start: '2027-02-10T20:00:00.000Z'
+        end: '2027-02-10T23:00:00.000Z'
+        name: Social activities
+        kind: social
+        description: It&#39;s a Work in progress!
+        location: null
+  - day: Thursday
+    short: Thu
+    num: '11'
+    month: February
+    date: 11/02/2027
+    iso: '2027-02-11'
+    activity:
+      - hour: '07:00'
+        end_hour: '09:00'
+        start: '2027-02-11T06:00:00.000Z'
+        end: '2027-02-11T08:00:00.000Z'
+        name: Wake up and breakfast
+        kind: meal
+        description: null
+        location:
+          name: Ostello Trento
+          room: Giovane Europa, Via Torre Vanga, 11, 38122 Trento TN, Italia
+          tag: hosteltrento
+      - hour: '09:00'
+        end_hour: '09:30'
+        start: '2027-02-11T08:00:00.000Z'
+        end: '2027-02-11T08:30:00.000Z'
+        name: A welcome to Povo
+        kind: social
+        description: null
+        location:
+          name: Circoscrizione Povo -
+          room: null
+          tag: physunitn
+      - hour: '09:30'
+        end_hour: '10:15'
+        start: '2027-02-11T08:30:00.000Z'
+        end: '2027-02-11T09:15:00.000Z'
+        name: Plenary lecture
+        kind: talk
+        description: "<b>Atomic physics</b><br><b><a href=\"https://webapps.unitn.it/du/en/Persona/PER0119623/Curriculum\" target=\"_blank\">Dr. Gabriele Ferrari</a>,\_<a href=\"https://bec.science.unitn.it/BEC/0_Home.html\" target=\"_blank\">Pitaevskii Center for Bose-Einstein Condensation</a></b>"
+        location:
+          name: Povo 1
+          room: Room A203
+          tag: physunitn
+      - hour: '10:15'
+        end_hour: '11:00'
+        start: '2027-02-11T09:15:00.000Z'
+        end: '2027-02-11T10:00:00.000Z'
+        name: Plenary lecture
+        kind: talk
+        description: "<b>Quantum gases<br><a href=\"https://webapps.unitn.it/du/it/Persona/PER0120868/Curriculum\" target=\"_blank\">Dr. Giacomo Lamporesi</a>,\_<a href=\"https://webapps.unitn.it/du/it/Persona/PER0004739/Curriculum\" target=\"_blank\">Dr. Paolo Giorgini</a>,\_<a href=\"https://bec.science.unitn.it/BEC/0_Home.html\" target=\"_blank\">Pitaevskii Center for Bose-Einstein Condensation</a></b>"
+        location:
+          name: Povo 1
+          room: Room A203
+          tag: physunitn
+      - hour: '11:00'
+        end_hour: '11:30'
+        start: '2027-02-11T10:00:00.000Z'
+        end: '2027-02-11T10:30:00.000Z'
+        name: Coffee break
+        kind: break
+        description: null
+        location:
+          name: Circoscrizione Povo -
+          room: null
+          tag: physunitn
+      - hour: '11:30'
+        end_hour: '12:15'
+        start: '2027-02-11T10:30:00.000Z'
+        end: '2027-02-11T11:15:00.000Z'
+        name: Plenary lecture
+        kind: talk
+        description: <b>Introduction to quantum photonics</b><br><b><a href="https://webapps.unitn.it/du/en/Persona/PER0212584" target="_blank">prof. Stefano Azzini</a>, <a href="https://nanolab.physics.unitn.it/" target="_blank">NanoLab</a></b>
+        location:
+          name: Povo 1
+          room: Room A203
+          tag: physunitn
+      - hour: '12:15'
+        end_hour: '13:00'
+        start: '2027-02-11T11:15:00.000Z'
+        end: '2027-02-11T12:00:00.000Z'
+        name: Plenary lecture
+        kind: talk
+        description: <b><b>Introduction to applications of quantum photonics<br></b><br><a href="https://webapps.unitn.it/du/en/Persona/PER0145788" target="_blank">dr. Alessio Baldazzi</a>, <a href="https://nanolab.physics.unitn.it/" target="_blank">NanoLab</a></b>
+        location:
+          name: Povo 1
+          room: Room A203
+          tag: physunitn
+      - hour: '13:00'
+        end_hour: '14:30'
+        start: '2027-02-11T12:00:00.000Z'
+        end: '2027-02-11T13:30:00.000Z'
+        name: Lunch
+        kind: meal
+        description: null
+        location: null
+      - hour: '14:30'
+        end_hour: '17:30'
+        start: '2027-02-11T13:30:00.000Z'
+        end: '2027-02-11T16:30:00.000Z'
+        name: BEC and photonics lab tours
+        kind: social
+        description: <b>2 BEC Labs and 2 Photonics Labs</b>
+        location:
+          name: Povo 0
+          room: Department of Physics
+          tag: physunitn
+      - hour: '17:30'
+        end_hour: '19:30'
+        start: '2027-02-11T16:30:00.000Z'
+        end: '2027-02-11T18:30:00.000Z'
+        name: Free time
+        kind: other
+        description: null
+        location: null
+      - hour: '19:30'
+        end_hour: '21:00'
+        start: '2027-02-11T18:30:00.000Z'
+        end: '2027-02-11T20:00:00.000Z'
+        name: Dinner
+        kind: meal
+        description: null
+        location: null
+      - hour: '21:00'
+        end_hour: '00:00'
+        start: '2027-02-11T20:00:00.000Z'
+        end: '2027-02-11T23:00:00.000Z'
+        name: Social activities
+        kind: social
+        description: It's a Work in progress!
+        location: null
+  - day: Friday
+    short: Fri
+    num: '12'
+    month: February
+    date: 12/02/2027
+    iso: '2027-02-12'
+    activity:
+      - hour: '07:00'
+        end_hour: '09:00'
+        start: '2027-02-12T06:00:00.000Z'
+        end: '2027-02-12T08:00:00.000Z'
+        name: Wake up and breakfast
+        kind: meal
+        description: null
+        location:
+          name: Ostello Trento
+          room: Giovane Europa, Via Torre Vanga, 11, 38122 Trento TN, Italia
+          tag: hosteltrento
+      - hour: '09:00'
+        end_hour: '10:15'
+        start: '2027-02-12T08:00:00.000Z'
+        end: '2027-02-12T09:15:00.000Z'
+        name: Plenary lecture
+        kind: talk
+        description: "<b>Superconductive quantum nanosystems and circuits<br><a href=\"https://federica.mantegazzini.physics.unitn.it/\" target=\"_blank\">Dr. Federica Mantegazzini</a>\_-\_<a href=\"https://www.fbk.eu/en/\" target=\"_blank\">Fondazione Bruno Kessler</a><br><u><a href=\"https://webapps.unitn.it/du/it/Persona/PER0230234/Didattica\" target=\"_blank\">Dr. Gianluca Rastelli</a>\_-</u>\_<a href=\"https://bec.science.unitn.it/BEC/0_Home.html\" target=\"_blank\"><u>Pitaevskii Center for Bose-Einstein Condensation</u></a></b>"
+        location:
+          name: Povo 1
+          room: Room A203
+          tag: physunitn
+      - hour: '10:15'
+        end_hour: '11:00'
+        start: '2027-02-12T09:15:00.000Z'
+        end: '2027-02-12T10:00:00.000Z'
+        name: Plenary lecture
+        kind: talk
+        description: "<b>Quantum optics<br><a href=\"https://iacopo.carusotto.physics.unitn.it/\" target=\"_blank\"><u>Dr. Iacopo Carusotto</u></a>,\_<a href=\"https://bec.science.unitn.it/BEC/0_Home.html\" target=\"_blank\"><u>Pitaevskii Center for Bose-Einstein Condensation</u></a></b>"
+        location:
+          name: Povo 1
+          room: Room A203
+          tag: physunitn
+      - hour: '11:00'
+        end_hour: '11:30'
+        start: '2027-02-12T10:00:00.000Z'
+        end: '2027-02-12T10:30:00.000Z'
+        name: Coffee Break
+        kind: break
+        description: null
+        location:
+          name: Circoscrizione Povo -
+          room: null
+          tag: physunitn
+      - hour: '11:30'
+        end_hour: '12:15'
+        start: '2027-02-12T10:30:00.000Z'
+        end: '2027-02-12T11:15:00.000Z'
+        name: Plenary lecture
+        kind: talk
+        description: "<b>Quantum computing and quantum simulation<br><a href=\"https://hauke-group.physics.unitn.it/\" target=\"_blank\">Hauke group</a>,\_\_<a href=\"https://bec.science.unitn.it/BEC/0_Home.html\" target=\"_blank\"><u>Pitaevskii Center for Bose-Einstein Condensation</u></a><br></b>"
+        location:
+          name: Povo 1
+          room: Room A203
+          tag: physunitn
+      - hour: '12:15'
+        end_hour: '13:00'
+        start: '2027-02-12T11:15:00.000Z'
+        end: '2027-02-12T12:00:00.000Z'
+        name: Plenary lecture
+        kind: talk
+        description: <b>Quantum simulation<br><a href="https://webapps.unitn.it/du/it/Persona/PER0002992/Curriculum" target="_blank">Dr. Francesco Pederiva</a></b>
+        location:
+          name: Povo 1
+          room: Room A203
+          tag: physunitn
+      - hour: '13:00'
+        end_hour: '14:30'
+        start: '2027-02-12T12:00:00.000Z'
+        end: '2027-02-12T13:30:00.000Z'
+        name: Lunch
+        kind: meal
+        description: null
+        location: null
+      - hour: '14:30'
+        end_hour: '17:00'
+        start: '2027-02-12T13:30:00.000Z'
+        end: '2027-02-12T16:00:00.000Z'
+        name: FBK lab tours
+        kind: social
+        description: null
+        location:
+          name: Fondazione Bruno Kessler
+          room: Via Sommarive, 18, 38123 Povo TN, Italia
+          tag: fbk
+      - hour: '18:00'
+        end_hour: '19:30'
+        start: '2027-02-12T17:00:00.000Z'
+        end: '2027-02-12T18:30:00.000Z'
+        name: Closing ceremony
+        kind: social
+        description: null
+        location: null
+      - hour: '19:30'
+        end_hour: '21:00'
+        start: '2027-02-12T18:30:00.000Z'
+        end: '2027-02-12T20:00:00.000Z'
+        name: Dinner
+        kind: meal
+        description: null
+        location: null
+      - hour: '21:00'
+        end_hour: '00:00'
+        start: '2027-02-12T20:00:00.000Z'
+        end: '2027-02-12T23:00:00.000Z'
+        name: Social activities
+        kind: social
+        description: It&#39;s a Work in progress!
+        location: null
+  - day: Saturday
+    short: Sat
+    num: '13'
+    month: February
+    date: 13/02/2027
+    iso: '2027-02-13'
+    activity:
+      - hour: '07:00'
+        end_hour: '09:00'
+        start: '2027-02-13T06:00:00.000Z'
+        end: '2027-02-13T08:00:00.000Z'
+        name: Wake up and breakfast
+        kind: meal
+        description: null
+        location:
+          name: Ostello Trento
+          room: Giovane Europa, Via Torre Vanga, 11, 38122 Trento TN, Italia
+          tag: hosteltrento
+      - hour: '09:00'
+        end_hour: '13:00'
+        start: '2027-02-13T08:00:00.000Z'
+        end: '2027-02-13T12:00:00.000Z'
+        name: Presentation of Master’s Degree and PhD Programmes
+        kind: talk
+        description: null
+        location: null

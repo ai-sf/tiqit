@@ -7,7 +7,7 @@ title: Programme
     <div class="section no-pad-bot">
         <div class="container">
             <br><br>
-            <h1 class="header center-align" style="font-size: 5em; color: #1b5e20; text-shadow: 0px 0px 10px #ffffff;">Programme</h1>
+            <h1 class="header center-align" style="color: #1b5e20; text-shadow: 0px 0px 10px #ffffff;">Programme</h1><!-- font-size: 5em -->
             <br><br>
         </div>
     </div>
@@ -16,192 +16,156 @@ title: Programme
     </div>
 </div>
 
-
 <div class="container">
-    {% include description.html data=site.data.programme %}
-    <div class="section">
-        <div class="card custom1">
-            <div class="card-content white-text"><h4>Schedule</h4></div>
-                <div class="card-tabs">
-                    <ul class="tabs tabs-fixed-width tabs-transparent">
-                        {% for item in site.data.programme.schedule %}
-                            <li class="tab" style="width: 25%;"><a href="#{{ item.day }}" style="border-radius: 20px 20px 0px 0px">{{ item.day }}</a></li>
-                        {% endfor %}
-                    </ul>
-                </div>
-                <div class="card-content white">
-                    {% for item in site.data.programme.schedule %}
-                    <div id="{{item.day}}">
-                        <div class="row">
-                            <div class="col l6 m12">
-                                <h5 class="custom1-text">{{ item.day }} {{ item.date }}</h5>
-                            </div>
-                            <div class="col l6 m12 right-align schedule-day">
-                                <i class="material-icons">room</i>
-                                {{item.location}}
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col s2 center"><i class="material-icons">access_time</i></div>
-                            <div class="col s9"><b>Activity</b></div>
-                        </div>
-                        <ul class="collapsible">
+    {% include description.html data=site.data.programme_intro %}
 
-                            {% for act in item.activity %}
-                                <li>
-                                    <div class="collapsible-header">
-                                        <div class="row">
-                                            <div class="col s2">{{ act.hour }}</div>
-                                            <div class="col s9">{{ act.name }}</div>
-                                            <div class="col s1">
-                                                <i class="material-icons">keyboard_arrow_down</i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="collapsible-body">
-                                        <div class="row" style="margin-bottom: 0;">
-                                            <div class="col s12 m9 l8 schedule-text-col">
-                                                {% if act.title %}
-                                                    <div class="row">
-                                                        <div class="col s1 right-align">
+    <section class="tq-schedule" id="schedule" aria-labelledby="tq-schedule-title">
+        <div class="tq-schedule__head">
+            <h4 id="tq-schedule-title">Schedule</h4>
+            <a class="tq-gcal" href="https://calendar.google.com/calendar/embed?src=a516aaf9216e2ea85d45323f63ba5f1342d6d8a93ddb531d23fd029679b1a6a4%40group.calendar.google.com&ctz=Europe%2FRome" target="_blank" rel="noopener">
+                <img src="{{site.url}}/img/icons/google_calendar_logo.png" alt="">
+                {{ site.data.programme_intro.button2 | default: "Add to Google Calendar" }}
+            </a>
+        </div>
 
-                                                        </div>
-                                                        <div class="col s11">
-                                                            <b> {{act.title}} </b>
-                                                        </div>
-                                                    </div>
-                                                {% endif %}
-                                                {% if act.location %}
-                                                    {% if act.location.name %}
-                                                            {% assign photo =  "img/facilities/gen.jpg" %}
-                                                            {% for x in site.data.facilities.cards %}
-                                                                {% for y in x.items %}
-                                                                    {% if y.tag == act.location.tag %}
-                                                                        {% assign photo = y.img%}
-                                                                    {% endif %}
-                                                                {% endfor %}
-                                                            {% endfor %}
+        <!-- Selettore dei giorni -->
+        <div class="tq-days" role="tablist" aria-label="Days">
+            {% for d in site.data.schedule.schedule %}
+            <button type="button" class="tq-day{% if d.activity.size == 0 %} is-empty{% endif %}" role="tab"
+                    id="tab-{{ d.iso }}" data-day="{{ d.iso }}" aria-controls="day-{{ d.iso }}" aria-selected="false">
+                <span class="tq-day__wd">{{ d.short }}</span>
+                <span class="tq-day__num">{{ d.num }}</span>
+            </button>
+            {% endfor %}
+        </div>
 
-                                                                <div class="row">
-                                                                    <div class ="col s1 right-align">
-                                                                        <i class="material-icons">room</i>
-                                                                    </div>
-                                                                    <div class="col s11">
-                                                                    <a class="chip hoverable" href="{{site.url}}/facilities/#{{act.location.tag}}">
-                                                                        <img src="{{site.url}}/{{photo}}" alt="Contact Person">
-                                                                {{act.location.name}}
-                                                                </a>
-                                                                </div>
-                                                                </div>
-                                                            {% if act.location.room %}
-                                                            <div class="row">
-                                                            <div class="col s11  offset-s1">
-                                                            {{act.location.room}}
-                                                        </div>
-                                                        </div>
-                                                            {% endif %}
-                                                    {% endif %}
-                                                {% endif %}
-                                                {% if act.group %}
-                                                    {% assign photo =  "img/facilities/gen.jpg" %}
-                                                    {% assign disp =  "Group" %}
-                                                    {% for x in site.data.facilities.cards %}
-                                                        {% for y in x.items %}
-                                                            {% if y.tag == act.group %}
-                                                                {% assign photo = y.img%}
-                                                                {% assign disp = y.title %}
-                                                            {% endif %}
-                                                        {% endfor %}
-                                                    {% endfor %}
-                                                    <div class="row">
-                                                        <div class ="col s1 right-align">
-                                                            <i class="material-icons">school</i>
-                                                        </div>
-                                                        <div class="col s11">
-                                                        <a class="chip hoverable" href="{{site.url}}/facilities/#{{act.group}}">
-                                                            <img src="{{site.url}}/{{photo}}" alt="Contact Person">
-                                                    {{disp}}
-                                                    </a>
-                                                    </div>
-                                                    </div>
+        <!-- Un pannello per giorno (senza JS vengono mostrati tutti uno sotto l'altro) -->
+        {% for d in site.data.schedule.schedule %}
+        <div class="tq-panel" id="day-{{ d.iso }}" role="tabpanel" aria-labelledby="tab-{{ d.iso }}">
+            <h5 class="tq-panel__title">{{ d.day }} {{ d.num }} {{ d.month }}</h5>
 
-                                                {% endif %}
-                                                {% if act.subactivities %}
-                                                    <div class="row">
-                                                        <div class="col s1 right-align">
-                                                            <i class="material-icons">person</i>
-                                                        </div>
-                                                        <div class="col s11">
-                                                            Talks
-                                                        </div>
-                                                    </div>
-
-                                                    {% for sub in act.subactivities %}
-                                                        <div class="row">
-                                                            <div class="col s6 m4 offset-s1 offset-m1">{{sub.people.name}}</div>
-                                                            <div class="col s6 m7">
-                                                                <div class="bold">
-                                                                    {{sub.title}}
-                                                                </div>
-                                                                {% if sub.abstract %}
-                                                                    <div class="italic">
-                                                                        {{sub.abstract}}
-                                                                    </div>
-                                                                {% endif %}
-                                                            </div>
-
-                                                        </div>
-                                                    {% endfor %}
-                                                {% endif %}
-                                            </div>
-
-
-                                            <div class="col s12 m3 l3 right-align">
-                                                {% if act.image %}
-                                                    <img
-                                                    src="{{ site.url }}/{{ act.image }}"
-                                                    alt="{{ act.image_alt | default: act.name }}"
-                                                    class="responsive-img materialboxed schedule-poster"
-                                                    style="border-radius: 16px;"
-                                                    >
-                                                {% endif %}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                            {% endfor %}
-                        </ul>
+            {% if d.activity.size == 0 %}
+                <p class="tq-empty">Nothing scheduled for this day yet. Check back soon: the programme is updated regularly.</p>
+            {% else %}
+            <ol class="tq-timeline">
+                {% for a in d.activity %}
+                <li class="tq-event tq-event--{{ a.kind }}" data-start="{{ a.start }}" data-end="{{ a.end }}">
+                    <div class="tq-time">
+                        <span class="tq-time__start">{{ a.hour }}</span>
+                        {% if a.end_hour %}<span class="tq-time__end">{{ a.end_hour }}</span>{% endif %}
                     </div>
+                    <div class="tq-card">
+                        <div class="tq-card__top">
+                            <span class="tq-card__name">{{ a.name }}</span>
+                            <span class="tq-now" hidden>Now</span>
+                        </div>
+
+                        {% if a.description %}
+                        <div class="tq-card__desc">{{ a.description }}</div>
+                        {% endif %}
+
+                        {% if a.location %}
+                        <div class="tq-card__meta">
+                            {% assign loc = a.location %}
+                            {% assign has_tag = false %}
+                            {% if loc.tag and loc.tag != "" %}{% assign has_tag = true %}{% endif %}
+                            {% if loc.name %}
+                                {% if has_tag %}
+                                    <a class="tq-chip" href="{{ site.url }}/facilities/#{{ loc.tag }}">
+                                        <i class="material-icons">room</i>{{ loc.name }}
+                                    </a>
+                                {% elsif loc.url %}
+                                    <a class="tq-chip" href="{{ loc.url }}" target="_blank" rel="noopener">
+                                        <i class="material-icons">room</i>{{ loc.name }}
+                                    </a>
+                                {% else %}
+                                    <span class="tq-chip tq-chip--plain">
+                                        <i class="material-icons">room</i>{{ loc.name }}
+                                    </span>
+                                {% endif %}
+                                {% if has_tag and loc.url %}
+                                    <a class="tq-chip tq-chip--icon" href="{{ loc.url }}" target="_blank" rel="noopener" title="Open in Maps" aria-label="Open in Maps">
+                                        <i class="material-icons">map</i>
+                                    </a>
+                                {% endif %}
+                            {% elsif loc.url %}
+                                <a class="tq-chip" href="{{ loc.url }}" target="_blank" rel="noopener">
+                                    <i class="material-icons">room</i>Open in Maps
+                                </a>
+                            {% endif %}
+                            {% if a.location.room %}<span class="tq-room">{{ a.location.room }}</span>{% endif %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </li>
                 {% endfor %}
-            </div>
+            </ol>
+            {% endif %}
         </div>
-    </div>
-    {% include sections.html data=site.data.programme %}
+        {% endfor %}
+
+        {% if site.data.schedule.last_update %}
+        <p class="tq-updated">Last updated {{ site.data.schedule.last_update }}</p>
+        {% endif %}
+    </section>
+
+    {% if site.data.programme_intro.sections %}
+        {% include sections.html data=site.data.programme_intro %}
+    {% endif %}
 </div>
 
-<div class="section">
-    <div class="row">
-        <div class="col s8 offset-s2">
-            <div class="icon-block">
-                <div class="center">
-                    <!-- <a class="chip custom1 white-text" style="font-size: 18px; display: inline-flex; align-items: center; margin:5px 0px; padding: 40px 30px;">
-                        {{ site.data.programme.button1 }}
-                    </a> -->
-                    <a class="chip custom1 white-text" style="font-size: 18px; display: inline-flex; align-items: center; margin:5px 0px; padding: 40px 30px;" href="https://calendar.google.com/calendar/embed?src=3a83af40c4870a8a6da701b9e1275cebb96b68dbf4aa98960493053a70bffb6f%40group.calendar.google.com&ctz=Europe%2FRome" target='_blank'>
-                    <img src="{{site.url}}/img/icons/google_calendar_logo.png" alt="Google Calendar" style="height: 50px; width: 50px; margin-right: 10px; border-radius: 0;">
-                        {{ site.data.programme.button2 }}
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<script>
+(function () {
+    var root = document.getElementById('schedule');
+    if (!root) return;
+    root.classList.add('is-js');
 
+    var tabs = [].slice.call(root.querySelectorAll('.tq-day'));
+    var panels = [].slice.call(root.querySelectorAll('.tq-panel'));
+    var events = [];
 
-<style>
-    @media only screen and (min-width: 601px) {
-        .schedule-text-col {
-            padding-left: 4% !important; 
-        }
+    /* ---------- selezione del giorno ---------- */
+    function show(iso, updateHash) {
+        tabs.forEach(function (t) {
+            var on = t.dataset.day === iso;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+            if (on) {
+                var bar = t.parentNode;
+                bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.clientWidth) / 2, behavior: 'smooth' });
+            }
+        });
+        panels.forEach(function (p) { p.classList.toggle('is-active', p.id === 'day-' + iso); });
+        if (updateHash && history.replaceState) history.replaceState(null, '', '#' + iso);
     }
-</style>
+
+    var days = tabs.map(function (t) { return t.dataset.day; });
+    var today = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Rome' });
+    var fromHash = location.hash.replace('#', '');
+    show(days.indexOf(fromHash) > -1 ? fromHash : days.indexOf(today) > -1 ? today : days[0], false);
+
+    tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(t.dataset.day, true); });
+        t.addEventListener('keydown', function (e) {
+            var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+            if (j === null || !tabs[j]) return;
+            e.preventDefault(); tabs[j].focus(); show(tabs[j].dataset.day, true);
+        });
+    });
+
+    /* ---------- evento in corso / passato ---------- */
+    function refresh() {
+        events = [].slice.call(root.querySelectorAll('.tq-event'));
+        var now = Date.now();
+        events.forEach(function (el) {
+            var s = Date.parse(el.dataset.start), e = Date.parse(el.dataset.end) || s;
+            var live = s <= now && now < e;
+            el.classList.toggle('is-now', live);
+            el.querySelector('.tq-now').hidden = !live;
+        });
+    }
+    refresh();
+    setInterval(refresh, 60000);
+})();
+</script>

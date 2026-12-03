@@ -1,0 +1,253 @@
+// TIQIT schedule: tutte le classi hanno prefisso tq- per non confliggere con Materialize.
+// Importa questo file in fondo alla lista di @import del tuo stylesheet principale.
+
+.tq-schedule {
+    --tq-green: #1b5e20;
+    --tq-green-mid: #388e3c;
+    --tq-green-soft: #e8f5e9;
+    --tq-lilac: #7e57c2;
+    --tq-lilac-soft: #ede7f6;
+    --tq-ink: #1f2a20;
+    --tq-muted: #64705f;
+     --tq-line: #c4e3be;
+        // --tq-line: #dbe5d9;
+    --tq-sticky-top: 0px; /* se la navbar è fissa, metti qui la sua altezza */
+    --tq-link-decoration: none; /* link nelle descrizioni: `none` = senza sottolineatura, `underline` = con */
+
+    margin: 40px 0;
+    padding: 28px;
+    background: #fff;
+    border-radius: 28px;
+    box-shadow: 0 6px 30px rgba(27, 94, 32, 0.12);
+    color: var(--tq-ink);
+}
+
+/* ---------- Header ---------- */
+.tq-schedule__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.tq-schedule__head h4 { margin: 0; color: var(--tq-green); }
+
+.tq-gcal {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px 8px 10px;
+    border-radius: 999px;
+    background: var(--tq-lilac-soft);
+    color: var(--tq-lilac);
+    font-weight: 500;
+    text-decoration: none;
+}
+.tq-gcal:hover { background: #e1d8f3; }
+.tq-gcal img { height: 26px; width: 26px; border-radius: 0; }
+
+/* ---------- Selettore giorni ---------- */
+.tq-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    padding: 8px 0;
+    background: #fff;
+}
+.tq-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 10px 4px;
+    border: 1px solid var(--tq-line);
+    border-radius: 18px;
+    background: #fff;
+    color: var(--tq-ink);
+    font: inherit;
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+}
+.tq-day:hover { border-color: var(--tq-green-mid); }
+.tq-day:focus-visible { outline: 3px solid var(--tq-lilac); outline-offset: 2px; }
+.tq-day__wd { font-size: .8rem; color: var(--tq-muted); }
+.tq-day__num { font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
+.tq-day.is-empty { opacity: .55; }
+.tq-day.is-active { background: var(--tq-green); border-color: var(--tq-green); color: #fff; opacity: 1; }
+.tq-day.is-active .tq-day__wd { color: #c8e6c9; }
+
+/* ---------- Correzione per Materialize ----------
+   Materialize colora di turchese ogni <button> con focus: qui lo annulliamo. */
+.tq-day:focus { outline: none; background: #fff; }
+.tq-day:focus-visible { outline: 3px solid var(--tq-lilac); outline-offset: 2px; }
+.tq-day.is-active:focus { background: var(--tq-green); }
+
+/* ---------- Pannelli ---------- */
+.tq-panel { margin-top: 24px; }
+.tq-panel__title { margin: 0 0 14px; font-size: 1.4rem; color: var(--tq-green); }
+.tq-schedule.is-js .tq-panel { display: none; }
+.tq-schedule.is-js .tq-panel.is-active { display: block; }
+.tq-schedule.is-js .tq-panel__title { /* con JS il giorno è già nel selettore */
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+}
+.tq-empty {
+    padding: 28px; border-radius: 20px; background: var(--tq-green-soft); color: var(--tq-muted);
+}
+
+/* ---------- Timeline ----------
+   Misure che regolano colonna orari, filo e puntini (modificale qui):
+     --tq-time-w : larghezza della colonna degli orari
+     --tq-gap    : spazio tra colonna orari e card
+     --tq-ml     : margine sinistro della card
+     --tq-dot    : diametro del puntino
+     --tq-dot-y  : altezza del centro del puntino dalla cima della riga
+   Il filo verticale si calcola da solo: sta a metà dello spazio (gap + ml),
+   cioè allineato ai puntini. Su mobile le misure cambiano nel blocco @media in fondo. */
+.tq-timeline { list-style: none; margin: 0; padding: 0; }
+
+.tq-event {
+    --tq-time-w: 4.2rem;
+    --tq-gap: 14px;
+    --tq-ml: 14px;
+    --tq-dot: 10px;
+    --tq-dot-y: 24px;
+
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--tq-time-w) 1fr;
+    column-gap: var(--tq-gap);
+    margin: 0;
+    padding-bottom: 12px;
+}
+/* filo: occupa tutta l'altezza della riga, così le righe si toccano e il filo è continuo */
+.tq-event::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--tq-time-w) + (var(--tq-gap) + var(--tq-ml)) / 2 - 1px);
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--tq-line);
+}
+/* ...ma inizia dal primo puntino e finisce all'ultimo */
+.tq-event:first-child::before { top: var(--tq-dot-y); }
+.tq-event:last-child::before { bottom: auto; height: var(--tq-dot-y); }
+.tq-event:only-child::before { display: none; }
+
+.tq-time {
+    padding-top: 12px;
+    text-align: right;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+.tq-time__start { display: block; font-weight: 600; font-size: 1.05rem; }
+.tq-time__end { display: block; font-size: .8rem; color: var(--tq-muted); }
+
+.tq-card {
+    position: relative;
+    margin-left: var(--tq-ml);
+    padding: 12px 16px;
+    border-radius: 18px;
+    background: var(--tq-green-soft);
+    border: 1px solid transparent;
+}
+/* puntino sul filo (-1px: la posizione è misurata dal bordo interno della card) */
+.tq-card::before {
+    content: "";
+    position: absolute;
+    left: calc(-1 * (var(--tq-gap) + var(--tq-ml)) / 2 - var(--tq-dot) / 2 - 1px);
+    top: calc(var(--tq-dot-y) - var(--tq-dot) / 2 - 1px);
+    width: var(--tq-dot); height: var(--tq-dot);
+    border-radius: 50%;
+    background: var(--tq-green-mid);
+    box-shadow: 0 0 0 3px #fff;
+}
+
+
+.tq-card__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tq-card__name { font-weight: 600; font-size: 1.05rem; }
+
+.tq-card__desc { margin-top: 6px; color: var(--tq-ink); line-height: 1.45; }
+.tq-card__desc b, .tq-card__desc strong { display: block; font-size: 1.05rem; color: var(--tq-green); margin-bottom: 2px; }
+/* il titolo in grassetto è già a capo da solo (display: block): il <br> che lo segue creerebbe una riga vuota */
+.tq-card__desc b + br, .tq-card__desc strong + br { display: none; }
+/* Link nelle descrizioni: stile unico, deciso da --tq-link-decoration (in cima al file).
+   Il calendario di Google a volte inserisce <u> o style="text-decoration: underline" attorno ai
+   link o al testo: li azzeriamo, altrimenti alcuni link risulterebbero sottolineati e altri no. */
+.tq-card__desc a { color: var(--tq-lilac); }
+.tq-card__desc u,
+.tq-card__desc [style*="underline"] { text-decoration: none !important; }
+.tq-card__desc a,
+.tq-card__desc a * { text-decoration: var(--tq-link-decoration) !important; }
+.tq-card__desc br + br { display: none; }
+
+.tq-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.tq-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 12px 3px 8px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--tq-line);
+    color: var(--tq-green);
+    font-size: .875rem;
+    text-decoration: none;
+}
+a.tq-chip:hover { border-color: var(--tq-green-mid); }
+.tq-chip .material-icons { font-size: 16px; }
+.tq-chip--plain { color: var(--tq-muted); }
+.tq-chip--icon { padding: 3px 6px; }
+.tq-room { font-size: .875rem; color: var(--tq-muted); }
+
+/* ---------- Varianti per tipo ---------- */
+/* Talk: la scheda protagonista, bianca con bordo verde */
+.tq-event--talk .tq-card { background: #fff; border: 1px solid var(--tq-green-mid); box-shadow: 0 2px 10px rgba(27,94,32,.08); }
+
+/* Pause e pasti: compatte e discrete (card più bassa: il puntino sale) */
+.tq-event--break,
+.tq-event--meal { --tq-dot-y: 22px; }
+.tq-event--break .tq-card,
+.tq-event--meal .tq-card { padding: 12px 16px; background: #f1f6f0; }
+.tq-event--break .tq-card__name,
+.tq-event--meal .tq-card__name { font-weight: 400; color: var(--tq-ink); }
+.tq-event--break .tq-card::before,
+.tq-event--meal .tq-card::before { background: #a5c8a8; }
+
+/* Eventi sociali: lilla */
+.tq-event--social .tq-card { background: var(--tq-lilac-soft); }
+.tq-event--social .tq-card::before { background: var(--tq-lilac); }
+
+/* ---------- Stato: evento in corso ---------- */
+.tq-event.is-now .tq-card { border-color: var(--tq-lilac); box-shadow: 0 0 0 3px rgba(126,87,194,.25); }
+.tq-event.is-now .tq-card::before { background: var(--tq-lilac); }
+.tq-now {
+    padding: 2px 10px; border-radius: 999px;
+    background: var(--tq-lilac); color: #fff; font-size: .75rem; font-weight: 600;
+}
+.tq-now[hidden] { display: none; }
+
+.tq-updated { margin: 20px 0 0; text-align: right; font-size: .8rem; color: var(--tq-muted); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+    .tq-schedule { padding: 16px; border-radius: 22px; margin: 24px -8px; }
+
+    /* barra dei giorni: scorre in orizzontale e resta visibile */
+    .tq-days {
+        position: sticky; top: var(--tq-sticky-top); z-index: 5;
+        display: flex; overflow-x: auto; scroll-snap-type: x proximity;
+        margin: 0 -16px; padding: 8px 16px;
+        scrollbar-width: none;
+    }
+    .tq-days::-webkit-scrollbar { display: none; }
+    .tq-day { flex: 0 0 56px; scroll-snap-align: center; padding: 8px 2px; }
+    .tq-day__num { font-size: 1.25rem; }
+
+    /* colonna orari più stretta: meno spazio sprecato a sinistra */
+    .tq-event { --tq-time-w: 3rem; --tq-gap: 8px; --tq-ml: 10px; }
+    .tq-card { padding: 10px 12px; }
+    .tq-time__start { font-size: .95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tq-day { transition: none; }
+}

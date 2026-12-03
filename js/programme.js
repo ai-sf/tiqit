@@ -12,7 +12,7 @@ async function main() {
     const calendar = google.calendar({ version: 'v3'});
 
     const res = await calendar.events.list({
-        calendarId: '3a83af40c4870a8a6da701b9e1275cebb96b68dbf4aa98960493053a70bffb6f@group.calendar.google.com', 
+        calendarId: 'a516aaf9216e2ea85d45323f63ba5f1342d6d8a93ddb531d23fd029679b1a6a4@group.calendar.google.com', 
         key: 'AIzaSyCum8F_nQNtcNCjq_AbbOZjIGDFZhBVAHs',
         maxResults: 100,
         singleEvents: true,
