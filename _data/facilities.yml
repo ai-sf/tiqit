@@ -19,7 +19,7 @@ cards:
         - img: "img/partners/LogoIQOQI.png"
           title: "IQOQI"
           tag: "iqoqi_group"
-          site: "https://www.iqoqi.at/en/"
+          site: "https://iqoqi.at/en/research/groups"
           link: "https://www.linkedin.com/company/iqoqi/"
         # - title: "Q@TN"
         #   site: "https://www.quantumtrento.eu/"

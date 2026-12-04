@@ -20,16 +20,16 @@ members:
     area: "Innsbruck lead"
     img: "/img/organizers/committee/fabio-castaneda-volpato.jpg"
 
-  # - name: "Mattia Biasi"
-  #   area: "Logistics coordinator"
-  # #   img: "/img/organizers/committee/.jpg"
+  - name: "Mattia Biasi"
+    area: "Logistics coordinator"
+    img: "/img/organizers/committee/mattia-biasi.jpg"
 
   - name: "Giacomo Fontanive"
     area: "IT manager"
     img: "/img/organizers/committee/giacomo-fontanive.jpg"
 
   - name: "Irene Francioso"
-    area: "Graphics"
+    area: "Graphic designer"
     img: "/img/organizers/committee/irene-francioso.jpg"
   
   # - name: "Lorenzo Brugnara"
@@ -37,5 +37,5 @@ members:
   #   img: "/img/organizers/committee/lorenzo-brugnara.jpg"
       
   - name: "Matilda Pappalardo"
-    area: "Social events coordinator"
+    area: "PR & social events coordinator"
     img: "/img/organizers/committee/matilda-pappalardo.jpg"
