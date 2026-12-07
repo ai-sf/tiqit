@@ -119,7 +119,7 @@ script: home.js
 </div>
 
 <!-- sponsor, animati via scroll -->
-<div class="container" style="width: 70%;">
+<div class="container sponsors-container">
   <!-- Carosello Sponsor -->
   <a href="{{ site.url }}/partners/" style="text-decoration: none;">
     <section class="sponsors-section">
@@ -137,10 +137,10 @@ script: home.js
             {% endfor %}
           <!-- Second set (duplicato) -->
             {% for partner in site.data.partners.cards[0].items %}
-            <img src="{{ site.url }}/{{ partner.img }}" alt="{{ partner.title }}">
+            <img src="{{ site.url }}/{{ partner.img }}" alt="{{ }}">
             {% endfor %}
             {% for partner in site.data.partners.cards2[0].items %}
-            <img src="{{ site.url }}/{{ partner.img }}" alt="{{ partner.title }}">
+            <img src="{{ site.url }}/{{ partner.img }}" alt="{{ }}">
             {% endfor %}
         </div>
       </div>

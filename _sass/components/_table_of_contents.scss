@@ -20,7 +20,7 @@
     display: inline-block;
 
     &:hover {
-      color: lighten(#757575, 20%);
+      color: lighter(#757575, 20%);
       padding-left: 15px;
       border-left: 1px solid $primary-color;
     }

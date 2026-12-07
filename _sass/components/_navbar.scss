@@ -279,15 +279,26 @@ body {
 
 /* Navbar della homepage: trasparente con blur progressivo */
 
-/* Converte il colore hex in rgb */
-$color-type1-rgb: "#{red($color-type1)}, #{green($color-type1)}, #{blue($color-type1)}";
+/* Pagine secondarie: navbar con il gradiente della palette */
+nav.custom1 { background-image: $gradient-bar; }
 
+/* Converte i due colori del gradiente in rgb (servono per applicare la trasparenza) */
+$bar-start-rgb: "#{red($palette-bar-start)}, #{green($palette-bar-start)}, #{blue($palette-bar-start)}";
+$bar-end-rgb: "#{red($palette-bar-end)}, #{green($palette-bar-end)}, #{blue($palette-bar-end)}";
+
+/* Homepage: in cima è trasparente, scorrendo compare il gradiente (l'opacità la regola js/navbar-scroll.js) */
 nav.home-navbar {
-  --nav-rgb: #{$color-type1-rgb};
+  --nav-rgb-start: #{$bar-start-rgb};
+  --nav-rgb-end: #{$bar-end-rgb};
   --nav-alpha: 0;
   --nav-blur: 0px;
 
-  background-color: rgba(var(--nav-rgb), var(--nav-alpha));
+  background-color: transparent;
+  background-image: linear-gradient(
+    #{$bar-gradient-angle},
+    rgba(var(--nav-rgb-start), var(--nav-alpha)),
+    rgba(var(--nav-rgb-end), var(--nav-alpha))
+  );
   backdrop-filter: blur(var(--nav-blur));
   -webkit-backdrop-filter: blur(var(--nav-blur));
 

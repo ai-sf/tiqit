@@ -2,6 +2,12 @@
   height: 25px; 
 }
 
+.container.sponsors-container {
+  width: 75%;
+  @media #{$medium-and-down} {
+    width: 85%;
+  }
+}
 
 /* Sponsor Section */
 .sponsors-section {
@@ -31,7 +37,7 @@
   img {
     display: inline-block;
     vertical-align: middle;
-    margin: 0 50px;
+    margin: 0 30px;
     height: 60px;
     flex-shrink: 0; /* Impedisce che le immagini si riducano */
 

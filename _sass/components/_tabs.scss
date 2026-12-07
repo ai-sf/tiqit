@@ -47,7 +47,7 @@
     a {
       &:focus,
       &:focus.active {
-        background-color: transparentize($tabs-underline-color, .8);
+        background-color: with-alpha($tabs-underline-color, .2);
         outline: none;
       }
 

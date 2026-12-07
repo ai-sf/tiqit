@@ -1,0 +1,135 @@
+// =====================================================================
+//  PALETTE DEL SITO: l'UNICO posto dove si decidono i colori
+// =====================================================================
+//  Come si usa
+//   - Per cambiare l'aspetto del sito modifica solo i 4 colori della
+//     sezione 1. Tutto il resto (tonalità chiare/scure, gradienti,
+//     ombre, componenti Materialize) viene calcolato da qui.
+//   - Nei file .scss usa i token della sezione 3 ($color-...), mai un
+//     esadecimale scritto a mano.
+//   - Nelle pagine HTML (stili inline o <style>) usa le variabili CSS
+//     della sezione 5: var(--color-primary), var(--color-highlight)...
+//
+//  Questo file va importato PER PRIMO (vedi css/main.scss).
+//  Usa solo funzioni globali di Sass (mix, adjust-color...), così si
+//  compila sia in locale (Dart Sass) sia su GitHub Pages (LibSass).
+//  Bianco, nero e grigi neutri restano fuori dalla palette.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// 1. PALETTE: gli unici colori da scegliere
+// ---------------------------------------------------------------------
+$palette-primary:   #37369e !default;   // indaco: titoli e colore di base
+$palette-highlight: #2f5fcf !default;   // blu: parole nelle card, pulsanti, icone, pallini dello slider; da lui derivano anche gli sfondi chiari delle card nel programma
+$palette-secondary: #504d74 !default;   // viola scuro, sarà usato schiarito nei tab (solo programma legacy)
+$palette-accent:    #8131d0 !default;   // viola: link, nomi dei relatori, "in corso" e eventi sociali nel programma
+
+// Gradiente di navbar e footer: colore di partenza (sinistra) e di arrivo (destra).
+// Per avere tinta unita basta scrivere $palette-primary in entrambi.
+$palette-bar-start: #1f236b !default;
+$palette-bar-end:   #304cae !default;
+
+$bar-gradient-angle: 90deg !default;    // 90deg = da sinistra a destra, 180deg = dall'alto in basso
+
+// palette di tiqit26:
+// $palette-primary:   #1b5e20 !default;   // verde scuro: navbar, footer, titoli
+// $palette-highlight: #199b3c !default;   // verde vivo: pulsanti, link nei box, icone
+// $palette-secondary: #504d74 !default;   // viola scuro: tab e elementi secondari
+// $palette-accent:    #7e57c2 !default;   // lilla: link, "in corso" nel programma, eventi sociali
+
+// $palette-bar-start: #1b5e20 !default;   // verde scuro: navbar
+// $palette-bar-end:   #1b5e20 !default;   // verde scuro: navbar
+// ---------------------------------------------------------------------
+// 2. FUNZIONI: per ottenere tonalità diverse dello stesso colore
+// ---------------------------------------------------------------------
+// tint($c, 90%)   mescola col bianco: più alto è il numero, più è chiaro
+// shade($c, 20%)  mescola col nero:   più alto è il numero, più è scuro
+@function tint($color, $amount)  { @return mix(#fff, $color, $amount); }
+@function shade($color, $amount) { @return mix(#000, $color, $amount); }
+
+// lighter / darker: sostituiscono lighten() e darken() (deprecate), con lo
+// stesso identico risultato. Opzionale: variazione di saturazione.
+//   lighter($c, 10%)         come lighten($c, 10%)
+//   lighter($c, 35%, -15%)   come desaturate(lighten($c, 35%), 15%)
+@function lighter($color, $amount, $saturation: 0%) {
+    @return adjust-color($color, $lightness: $amount, $saturation: $saturation);
+}
+@function darker($color, $amount, $saturation: 0%) {
+    @return adjust-color($color, $lightness: -$amount, $saturation: $saturation);
+}
+
+// with-alpha($c, .25): lo stesso colore con trasparenza (sostituisce transparentize)
+@function with-alpha($color, $alpha) {
+    @return rgba($color, $alpha);
+}
+
+
+// ---------------------------------------------------------------------
+// 3. TOKEN: nomi che descrivono l'USO del colore
+//    (le percentuali si possono ritoccare per avere più o meno contrasto)
+// ---------------------------------------------------------------------
+
+// Verde scuro
+$color-primary:       $palette-primary;
+$color-primary-mid:   scale-color($palette-primary, $lightness: 20%, $saturation: -20%);
+$color-primary-soft:  tint($palette-highlight, 79%);                // sfondo card (dal colore vivo: un indaco scuro schiarito diventa grigio)
+$color-primary-pale:  tint($palette-highlight, 93%);                // sfondo pause/pasti
+$color-line:          tint($color-primary-mid, 75%);                // bordi, filo timeline
+
+// Verde vivo
+$color-highlight:       $palette-highlight;
+$color-highlight-light: lighter($palette-highlight, 10%);           // su sfondo scuro (footer)
+
+// Viola scuro
+$color-secondary:       $palette-secondary;
+$color-secondary-light: lighter($palette-secondary, 38%, 42%);      // hover/attivo delle tab
+
+// Lilla
+$color-accent:          $palette-accent;
+$color-accent-soft:     tint($palette-accent, 88%);
+$color-accent-hover:    tint($palette-accent, 80%);
+
+// Testo (verde-nero usato nel programma)
+$color-text:            #1f2a20 !default;
+$color-text-muted:      tint($color-text, 30%);
+
+
+// ---------------------------------------------------------------------
+// 4. GRADIENTI E OMBRE COLORATE
+// ---------------------------------------------------------------------
+$gradient-cta:       linear-gradient(135deg, $color-highlight, lighter($color-highlight, 8%));
+$gradient-cta-hover: linear-gradient(135deg, lighter($color-highlight, 9%), lighter($color-highlight, 14%, -12%));
+
+$gradient-bar:       linear-gradient($bar-gradient-angle, $palette-bar-start, $palette-bar-end);
+
+$shadow-cta:         0 2px 16px with-alpha(lighter($color-highlight, 8%), .58);
+$shadow-cta-hover:   0 4px 20px lighter($color-highlight, 8%);
+$shadow-cta-active:  0 3px 8px with-alpha(lighter($color-highlight, 8%), .25);
+
+
+// ---------------------------------------------------------------------
+// 5. VARIABILI CSS: per pagine HTML, stili inline e JavaScript
+// ---------------------------------------------------------------------
+:root {
+    --color-primary:         #{$color-primary};
+    --color-highlight:       #{$color-highlight};
+    --color-highlight-light: #{$color-highlight-light};
+    --color-secondary:       #{$color-secondary};
+    --color-secondary-light: #{$color-secondary-light};
+    --color-accent:          #{$color-accent};
+    --gradient-bar:          #{$gradient-bar};
+}
+
+
+// ---------------------------------------------------------------------
+// 6. COLLEGAMENTO A MATERIALIZE
+//    I componenti (bottoni, form, tab, icone...) leggono questi nomi.
+//    Se vuoi tornare ai colori originali di Materialize, sostituisci
+//    il valore con quello scritto nel commento.
+// ---------------------------------------------------------------------
+$primary-color:     $color-primary;      // era: verde Materialize "darken-4" (identico)
+$secondary-color:   $color-highlight;    // era: teal #26a69a (icone .fa, chip, form)
+$link-color:        $color-accent;       // era: azzurro #039be5
+$card-link-color:   $color-highlight;    // era: #439f5d
+$chip-selected-color: $color-highlight;  // era: #26a69a

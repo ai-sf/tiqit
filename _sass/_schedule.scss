@@ -1,24 +1,48 @@
 // TIQIT schedule: tutte le classi hanno prefisso tq- per non confliggere con Materialize.
 // Importa questo file in fondo alla lista di @import del tuo stylesheet principale.
 
+/* =====================================================================
+   COLORI: arrivano tutti da _palette.scss (qui non si sceglie nessun colore)
+   ===================================================================== */
+$tq-primary:       $color-primary;
+$tq-primary-mid:   $color-primary-mid;
+$tq-primary-soft:  $color-primary-soft;
+$tq-primary-pale:  $color-primary-pale;
+$tq-primary-dot:   tint($color-primary-mid, 50%);   // puntino di pause e pasti
+$tq-primary-text:  tint($color-primary, 80%);       // testo chiaro su verde scuro
+$tq-line:        $color-line;
+$tq-ink:         $color-text;
+$tq-muted:       $color-text-muted;
+$tq-lilac:       $color-accent;
+$tq-lilac-soft:  $color-accent-soft;
+$tq-lilac-hover: $color-accent-hover;
+
 .tq-schedule {
-    --tq-green: #1b5e20;
-    --tq-green-mid: #388e3c;
-    --tq-green-soft: #e8f5e9;
-    --tq-lilac: #7e57c2;
-    --tq-lilac-soft: #ede7f6;
-    --tq-ink: #1f2a20;
-    --tq-muted: #64705f;
-     --tq-line: #c4e3be;
-        // --tq-line: #dbe5d9;
-    --tq-sticky-top: 0px; /* se la navbar è fissa, metti qui la sua altezza */
+    --tq-primary: #{$tq-primary};
+    --tq-primary-mid: #{$tq-primary-mid};
+    --tq-primary-soft: #{$tq-primary-soft};
+    --tq-primary-pale: #{$tq-primary-pale};
+    --tq-primary-dot: #{$tq-primary-dot};
+    --tq-primary-text: #{$tq-primary-text};
+    --tq-lilac: #{$tq-lilac};
+    --tq-lilac-soft: #{$tq-lilac-soft};
+    --tq-lilac-hover: #{$tq-lilac-hover};
+    --tq-ink: #{$tq-ink};
+    --tq-muted: #{$tq-muted};
+    --tq-line: #{$tq-line};
+    --tq-white: #fff;
+    --tq-shadow: #{with-alpha($tq-primary, .12)};
+    --tq-shadow-card: #{with-alpha($tq-primary, .08)};
+    --tq-ring: #{with-alpha($tq-lilac, .25)};
+
+    --tq-sticky-top: 56px; /* se la navbar è fissa, metti qui la sua altezza */
     --tq-link-decoration: none; /* link nelle descrizioni: `none` = senza sottolineatura, `underline` = con */
 
     margin: 40px 0;
     padding: 28px;
-    background: #fff;
+    background: var(--tq-white);
     border-radius: 28px;
-    box-shadow: 0 6px 30px rgba(27, 94, 32, 0.12);
+    box-shadow: 0 6px 30px var(--tq-shadow);
     color: var(--tq-ink);
 }
 
@@ -31,7 +55,7 @@
     gap: 12px;
     margin-bottom: 20px;
 }
-.tq-schedule__head h4 { margin: 0; color: var(--tq-green); }
+.tq-schedule__head h4 { margin: 0; color: var(--tq-primary); }
 
 .tq-gcal {
     display: inline-flex;
@@ -44,7 +68,7 @@
     font-weight: 500;
     text-decoration: none;
 }
-.tq-gcal:hover { background: #e1d8f3; }
+.tq-gcal:hover { background: var(--tq-lilac-hover); }
 .tq-gcal img { height: 26px; width: 26px; border-radius: 0; }
 
 /* ---------- Selettore giorni ---------- */
@@ -53,7 +77,7 @@
     grid-template-columns: repeat(7, 1fr);
     gap: 8px;
     padding: 8px 0;
-    background: #fff;
+    background: var(--tq-white);
 }
 .tq-day {
     display: flex;
@@ -63,36 +87,36 @@
     padding: 10px 4px;
     border: 1px solid var(--tq-line);
     border-radius: 18px;
-    background: #fff;
+    background: var(--tq-white);
     color: var(--tq-ink);
     font: inherit;
     cursor: pointer;
     transition: background .15s, color .15s, border-color .15s;
 }
-.tq-day:hover { border-color: var(--tq-green-mid); }
+.tq-day:hover { border-color: var(--tq-primary-mid); }
 .tq-day:focus-visible { outline: 3px solid var(--tq-lilac); outline-offset: 2px; }
 .tq-day__wd { font-size: .8rem; color: var(--tq-muted); }
 .tq-day__num { font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
 .tq-day.is-empty { opacity: .55; }
-.tq-day.is-active { background: var(--tq-green); border-color: var(--tq-green); color: #fff; opacity: 1; }
-.tq-day.is-active .tq-day__wd { color: #c8e6c9; }
+.tq-day.is-active { background: var(--tq-primary); border-color: var(--tq-primary); color: var(--tq-white); opacity: 1; }
+.tq-day.is-active .tq-day__wd { color: var(--tq-primary-text); }
 
 /* ---------- Correzione per Materialize ----------
    Materialize colora di turchese ogni <button> con focus: qui lo annulliamo. */
-.tq-day:focus { outline: none; background: #fff; }
+.tq-day:focus { outline: none; background: var(--tq-white); }
 .tq-day:focus-visible { outline: 3px solid var(--tq-lilac); outline-offset: 2px; }
-.tq-day.is-active:focus { background: var(--tq-green); }
+.tq-day.is-active:focus { background: var(--tq-primary); }
 
 /* ---------- Pannelli ---------- */
 .tq-panel { margin-top: 24px; }
-.tq-panel__title { margin: 0 0 14px; font-size: 1.4rem; color: var(--tq-green); }
+.tq-panel__title { margin: 0 0 14px; font-size: 1.4rem; color: var(--tq-primary); }
 .tq-schedule.is-js .tq-panel { display: none; }
 .tq-schedule.is-js .tq-panel.is-active { display: block; }
 .tq-schedule.is-js .tq-panel__title { /* con JS il giorno è già nel selettore */
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
 }
 .tq-empty {
-    padding: 28px; border-radius: 20px; background: var(--tq-green-soft); color: var(--tq-muted);
+    padding: 28px; border-radius: 20px; background: var(--tq-primary-soft); color: var(--tq-muted);
 }
 
 /* ---------- Timeline ----------
@@ -148,7 +172,7 @@
     margin-left: var(--tq-ml);
     padding: 12px 16px;
     border-radius: 18px;
-    background: var(--tq-green-soft);
+    background: var(--tq-primary-soft);
     border: 1px solid transparent;
 }
 /* puntino sul filo (-1px: la posizione è misurata dal bordo interno della card) */
@@ -159,16 +183,15 @@
     top: calc(var(--tq-dot-y) - var(--tq-dot) / 2 - 1px);
     width: var(--tq-dot); height: var(--tq-dot);
     border-radius: 50%;
-    background: var(--tq-green-mid);
-    box-shadow: 0 0 0 3px #fff;
+    background: var(--tq-primary-mid);
+    box-shadow: 0 0 0 3px var(--tq-white);
 }
-
 
 .tq-card__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .tq-card__name { font-weight: 600; font-size: 1.05rem; }
 
 .tq-card__desc { margin-top: 6px; color: var(--tq-ink); line-height: 1.45; }
-.tq-card__desc b, .tq-card__desc strong { display: block; font-size: 1.05rem; color: var(--tq-green); margin-bottom: 2px; }
+.tq-card__desc b, .tq-card__desc strong { display: block; font-size: 1.05rem; color: var(--tq-primary); margin-bottom: 2px; }
 /* il titolo in grassetto è già a capo da solo (display: block): il <br> che lo segue creerebbe una riga vuota */
 .tq-card__desc b + br, .tq-card__desc strong + br { display: none; }
 /* Link nelle descrizioni: stile unico, deciso da --tq-link-decoration (in cima al file).
@@ -186,13 +209,13 @@
     display: inline-flex; align-items: center; gap: 4px;
     padding: 3px 12px 3px 8px;
     border-radius: 999px;
-    background: #fff;
+    background: var(--tq-white);
     border: 1px solid var(--tq-line);
-    color: var(--tq-green);
+    color: var(--tq-primary);
     font-size: .875rem;
     text-decoration: none;
 }
-a.tq-chip:hover { border-color: var(--tq-green-mid); }
+a.tq-chip:hover { border-color: var(--tq-primary-mid); }
 .tq-chip .material-icons { font-size: 16px; }
 .tq-chip--plain { color: var(--tq-muted); }
 .tq-chip--icon { padding: 3px 6px; }
@@ -200,28 +223,28 @@ a.tq-chip:hover { border-color: var(--tq-green-mid); }
 
 /* ---------- Varianti per tipo ---------- */
 /* Talk: la scheda protagonista, bianca con bordo verde */
-.tq-event--talk .tq-card { background: #fff; border: 1px solid var(--tq-green-mid); box-shadow: 0 2px 10px rgba(27,94,32,.08); }
+.tq-event--talk .tq-card { background: var(--tq-white); border: 1px solid var(--tq-primary-mid); box-shadow: 0 2px 10px var(--tq-shadow-card); }
 
 /* Pause e pasti: compatte e discrete (card più bassa: il puntino sale) */
 .tq-event--break,
 .tq-event--meal { --tq-dot-y: 22px; }
 .tq-event--break .tq-card,
-.tq-event--meal .tq-card { padding: 12px 16px; background: #f1f6f0; }
+.tq-event--meal .tq-card { padding: 12px 16px; background: var(--tq-primary-pale); }
 .tq-event--break .tq-card__name,
 .tq-event--meal .tq-card__name { font-weight: 400; color: var(--tq-ink); }
 .tq-event--break .tq-card::before,
-.tq-event--meal .tq-card::before { background: #a5c8a8; }
+.tq-event--meal .tq-card::before { background: var(--tq-primary-dot); }
 
 /* Eventi sociali: lilla */
 .tq-event--social .tq-card { background: var(--tq-lilac-soft); }
 .tq-event--social .tq-card::before { background: var(--tq-lilac); }
 
 /* ---------- Stato: evento in corso ---------- */
-.tq-event.is-now .tq-card { border-color: var(--tq-lilac); box-shadow: 0 0 0 3px rgba(126,87,194,.25); }
+.tq-event.is-now .tq-card { border-color: var(--tq-lilac); box-shadow: 0 0 0 3px var(--tq-ring); }
 .tq-event.is-now .tq-card::before { background: var(--tq-lilac); }
 .tq-now {
     padding: 2px 10px; border-radius: 999px;
-    background: var(--tq-lilac); color: #fff; font-size: .75rem; font-weight: 600;
+    background: var(--tq-lilac); color: var(--tq-white); font-size: .75rem; font-weight: 600;
 }
 .tq-now[hidden] { display: none; }
 

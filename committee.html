@@ -23,7 +23,9 @@ title: Organising Committee
 @media (min-width: 771px) {
   .committee-grid {
     gap: 20px;
+    /* max-width: calc(4 * 220px + 3 * 15px); 4 card + 3 gap */
     max-width: calc(5 * 220px + 4 * 15px); /* 5 card + 4 gap */
+
   }
 
   .committee-card {
@@ -62,7 +64,7 @@ title: Organising Committee
 
 /* ------ CARD TEXT ------ */
 .member-area {
-  color: #199b3c;
+  color: var(--color-highlight);
   font-size: 0.8rem;
   font-weight: 600;
   margin-top: 0px;
@@ -242,7 +244,7 @@ text-align: justify;
 }
 
 .popup-card #popup-area {
-  color: #199b3c;
+  color: var(--color-highlight);
   font-weight: 500;
   margin-bottom: 10px;
   margin-top: 0;

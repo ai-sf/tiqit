@@ -57,7 +57,7 @@
 .btn,
 .btn-floating {
   &:focus {
-    background-color: darken($button-raised-background, 10%);
+    background-color: darker($button-raised-background, 10%);
   }
 }
 
@@ -328,22 +328,22 @@ button.btn-floating {
   font-size: 24px;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(135deg, #199b3c, #21be4e);
+  background: $gradient-cta;
   border: none;
   border-radius: 33px;
   // text-transform: uppercase;
   letter-spacing: 0.5px;
-  box-shadow: 0 2px 16px rgba(33, 206, 73, 0.58);
+  box-shadow: $shadow-cta;
   transition: all 0.25s ease-in-out;
 
   &:hover {
-    background: linear-gradient(135deg, #21bd52, #34c95f);
-    box-shadow: 0 4px 20px rgb(33, 206, 85);
+    background: $gradient-cta-hover;
+    box-shadow: $shadow-cta-hover;
     transform: translateY(-1px);
   }
 
   :active {
     transform: translateY(0);
-    box-shadow: 0 3px 8px rgba(33, 206, 91, 0.25);
+    box-shadow: $shadow-cta-active;
   }
 }

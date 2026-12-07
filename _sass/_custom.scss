@@ -29,10 +29,10 @@ ul.dashed > li:before{
     display: inline-block;
 }
 .tabs .indicator{
-    background-color: $color-type2 !important;
+    background-color: $color-secondary !important;
 }
 .tabs .tab a:hover, .tabs .tab a.active{
-    background-color: $color-type2-light !important;
+    background-color: $color-secondary-light !important;
 }
 
 .card-action.links{
