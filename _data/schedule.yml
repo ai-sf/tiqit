@@ -1,5 +1,5 @@
 # File generato da js/fetch-schedule.js: non modificare a mano
-last_update: 07/12/2026, 17:00
+last_update: 09/12/2026, 18:00
 schedule:
   - day: Sunday
     short: Sun
@@ -174,8 +174,8 @@ schedule:
         end_hour: '14:00'
         start: '2027-02-09T11:30:00.000Z'
         end: '2027-02-09T13:00:00.000Z'
-        name: Atom*Innen Lunch
-        kind: meal
+        name: Lunch break
+        kind: break
         description: null
         location:
           name: Techcafe, CT TE021a ICT Gebaude, Technikerstraße 21a, 6020 Innsbruck, Austria
@@ -185,8 +185,8 @@ schedule:
         end_hour: '14:00'
         start: '2027-02-09T11:30:00.000Z'
         end: '2027-02-09T13:00:00.000Z'
-        name: Lunch break
-        kind: break
+        name: Atom*Innen Lunch
+        kind: meal
         description: null
         location:
           name: Techcafe, CT TE021a ICT Gebaude, Technikerstraße 21a, 6020 Innsbruck, Austria
@@ -340,7 +340,7 @@ schedule:
         end: '2027-02-11T09:15:00.000Z'
         name: Plenary lecture
         kind: talk
-        description: "<b>Atomic physics</b><br><b><a href=\"https://webapps.unitn.it/du/en/Persona/PER0119623/Curriculum\" target=\"_blank\">Dr. Gabriele Ferrari</a>,\_<a href=\"https://bec.science.unitn.it/BEC/0_Home.html\" target=\"_blank\">Pitaevskii Center for Bose-Einstein Condensation</a></b>"
+        description: "<b>High resolution laser spectroscopy for quantum technologies</b><br><b><a href=\"https://webapps.unitn.it/du/en/Persona/PER0119623/Curriculum\" target=\"_blank\">Dr. Gabriele Ferrari</a>,\_<a href=\"https://bec.science.unitn.it/BEC/0_Home.html\" target=\"_blank\">Pitaevskii Center for Bose-Einstein Condensation</a></b>"
         location:
           name: Povo 1
           room: Room A203
@@ -351,7 +351,7 @@ schedule:
         end: '2027-02-11T10:00:00.000Z'
         name: Plenary lecture
         kind: talk
-        description: "<b>Quantum gases<br><a href=\"https://webapps.unitn.it/du/it/Persona/PER0120868/Curriculum\" target=\"_blank\">Dr. Giacomo Lamporesi</a>,\_<a href=\"https://webapps.unitn.it/du/it/Persona/PER0004739/Curriculum\" target=\"_blank\">Dr. Paolo Giorgini</a>,\_<a href=\"https://bec.science.unitn.it/BEC/0_Home.html\" target=\"_blank\">Pitaevskii Center for Bose-Einstein Condensation</a></b>"
+        description: "<b>Quantum Simulation with ultracold mixtures<br><a href=\"https://webapps.unitn.it/du/it/Persona/PER0120868/Curriculum\" target=\"_blank\">Dr. Giacomo Lamporesi</a>,\_<a href=\"https://webapps.unitn.it/du/it/Persona/PER0004739/Curriculum\" target=\"_blank\">Dr. Paolo Giorgini</a>,\_<a href=\"https://bec.science.unitn.it/BEC/0_Home.html\" target=\"_blank\">Pitaevskii Center for Bose-Einstein Condensation</a></b>"
         location:
           name: Povo 1
           room: Room A203
@@ -373,7 +373,7 @@ schedule:
         end: '2027-02-11T11:15:00.000Z'
         name: Plenary lecture
         kind: talk
-        description: <b>Introduction to quantum photonics</b><br><b><a href="https://webapps.unitn.it/du/en/Persona/PER0212584" target="_blank">prof. Stefano Azzini</a>, <a href="https://nanolab.physics.unitn.it/" target="_blank">NanoLab</a></b>
+        description: <b>Introduction to integrated quantum photonics</b><br><b><a href="https://webapps.unitn.it/du/en/Persona/PER0212584" target="_blank">prof. Stefano Azzini</a>, <a href="https://nanolab.physics.unitn.it/" target="_blank">NanoLab</a></b>
         location:
           name: Povo 1
           room: Room A203
@@ -384,7 +384,7 @@ schedule:
         end: '2027-02-11T12:00:00.000Z'
         name: Plenary lecture
         kind: talk
-        description: <b><b>Introduction to applications of quantum photonics<br></b><br><a href="https://webapps.unitn.it/du/en/Persona/PER0145788" target="_blank">dr. Alessio Baldazzi</a>, <a href="https://nanolab.physics.unitn.it/" target="_blank">NanoLab</a></b>
+        description: <b><b>Computing and learning with quantum light on a chip<br></b><br><a href="https://webapps.unitn.it/du/en/Persona/PER0145788" target="_blank">dr. Alessio Baldazzi</a>, <a href="https://nanolab.physics.unitn.it/" target="_blank">NanoLab</a></b>
         location:
           name: Povo 1
           room: Room A203
@@ -467,7 +467,7 @@ schedule:
         end: '2027-02-12T10:00:00.000Z'
         name: Plenary lecture
         kind: talk
-        description: "<b>Quantum optics<br><a href=\"https://iacopo.carusotto.physics.unitn.it/\" target=\"_blank\"><u>Dr. Iacopo Carusotto</u></a>,\_<a href=\"https://bec.science.unitn.it/BEC/0_Home.html\" target=\"_blank\"><u>Pitaevskii Center for Bose-Einstein Condensation</u></a></b>"
+        description: "<b>From quantum optics to quantum fluids of light<br><a href=\"https://iacopo.carusotto.physics.unitn.it/\" target=\"_blank\"><u>Dr. Iacopo Carusotto</u></a>,\_<a href=\"https://bec.science.unitn.it/BEC/0_Home.html\" target=\"_blank\"><u>Pitaevskii Center for Bose-Einstein Condensation</u></a></b>"
         location:
           name: Povo 1
           room: Room A203
@@ -489,7 +489,7 @@ schedule:
         end: '2027-02-12T11:15:00.000Z'
         name: Plenary lecture
         kind: talk
-        description: "<b>Quantum computing and quantum simulation<br><a href=\"https://hauke-group.physics.unitn.it/\" target=\"_blank\">Hauke group</a>,\_\_<a href=\"https://bec.science.unitn.it/BEC/0_Home.html\" target=\"_blank\"><u>Pitaevskii Center for Bose-Einstein Condensation</u></a><br></b>"
+        description: "<b>Qbit at work<br>Dr. Chiara Capecci,\_<a href=\"https://hauke-group.physics.unitn.it/\" target=\"_blank\">Hauke group</a>,\_\_<a href=\"https://bec.science.unitn.it/BEC/0_Home.html\" target=\"_blank\"><u>Pitaevskii Center for Bose-Einstein Condensation</u></a><br></b>"
         location:
           name: Povo 1
           room: Room A203
