@@ -1,5 +1,5 @@
 # File generato da js/fetch-schedule.js: non modificare a mano
-last_update: 09/12/2026, 18:00
+last_update: 13/12/2026, 22:36
 schedule:
   - day: Sunday
     short: Sun
@@ -174,8 +174,8 @@ schedule:
         end_hour: '14:00'
         start: '2027-02-09T11:30:00.000Z'
         end: '2027-02-09T13:00:00.000Z'
-        name: Lunch break
-        kind: break
+        name: Atom*Innen Lunch
+        kind: meal
         description: null
         location:
           name: Techcafe, CT TE021a ICT Gebaude, Technikerstraße 21a, 6020 Innsbruck, Austria
@@ -185,8 +185,8 @@ schedule:
         end_hour: '14:00'
         start: '2027-02-09T11:30:00.000Z'
         end: '2027-02-09T13:00:00.000Z'
-        name: Atom*Innen Lunch
-        kind: meal
+        name: Lunch break
+        kind: break
         description: null
         location:
           name: Techcafe, CT TE021a ICT Gebaude, Technikerstraße 21a, 6020 Innsbruck, Austria
